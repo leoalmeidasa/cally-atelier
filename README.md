@@ -5,7 +5,7 @@ Site estático (GitHub Pages) para o link da bio do Instagram
 fotos e vídeos, filtro por categoria, visualização ampliada e botão de pedido pelo
 WhatsApp com o nome do produto já na mensagem.
 
-Site: https://leoalmeidasa.github.io/cally-atelier/
+Site: https://www.callyatelier.com.br/
 
 ## Identidade visual
 
