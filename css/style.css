@@ -112,6 +112,11 @@ h2 {
   font-size: 14px;
 }
 .catalog[hidden] { display: none; }
+.section-sub[hidden] { display: none; }
+
+/* Artes do catálogo têm texto e preço nas bordas: mostrar inteiras */
+#catalogo .card-media { background: #f4e6d6; }
+#catalogo .card-media img { object-fit: contain; }
 .filters {
   display: flex;
   flex-wrap: wrap;

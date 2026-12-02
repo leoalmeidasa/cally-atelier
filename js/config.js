@@ -35,9 +35,58 @@ window.SITE = {
   portfolioMessage: "Olá! Vi o trabalho \"{produto}\" no site da Cally Atelier e gostaria de um parecido 😊",
 
   // Catálogo: produtos à venda (botão "Quero este"). Vazio esconde a seção.
+  catalogTitle: "Catálogo de Natal",
+  catalogSubtitle: "Encomendas abertas! Garanta os mimos de fim de ano para clientes, amigos e família.",
   products: [
-    // { name: "", category: "", description: "", price: "R$ 0,00",
-    //   media: [{ type: "image", src: "assets/produtos/arquivo.jpg" }] },
+    {
+      name: "Caixinha Natalina com Sabonete Natura",
+      category: "Caixinhas",
+      description: "Caixinha \"Feliz Natal\" já com o sabonete Natura.",
+      price: "R$ 15,00",
+      media: [{ type: "image", src: "assets/catalogo/caixinha-sabonete-natura.jpg", alt: "Caixinha Natalina aberta com sabonete Natura" }],
+    },
+    {
+      name: "Caixa Natalina com 4 Bis",
+      category: "Caixinhas",
+      description: "Caixa \"Feliz Natal\" com 4 Bis embalados: Alegria, Paz, Esperança e Amor. Pedido mínimo de 5 unidades.",
+      price: "R$ 7,00 cada",
+      media: [{ type: "image", src: "assets/catalogo/caixa-4-bis.jpg", alt: "Caixa Natalina vermelha com 4 Bis embalados" }],
+    },
+    {
+      name: "Card para Batom",
+      category: "Cartões",
+      description: "Card \"Feliz Natal e Próspero Ano Novo\" para encaixar um chocolate Batom. Não acompanha o chocolate. Pedido mínimo de 10 unidades.",
+      price: "R$ 1,00 cada",
+      media: [{ type: "image", src: "assets/catalogo/card-batom.jpg", alt: "Card de Natal com Papai Noel e chocolate Batom" }],
+    },
+    {
+      name: "Cartão + Lixa de Unha",
+      category: "Cartões",
+      description: "Cartão \"Gratidão pela confiança! Boas Festas!\" com lixa de unha colorida e laço. 10 un. R$ 7,00 · 20 un. R$ 12,00 · 40 un. R$ 22,00.",
+      price: "A partir de R$ 7,00 (10 un.)",
+      media: [{ type: "image", src: "assets/catalogo/cartao-lixa-de-unha.jpg", alt: "Cartões de Natal com ursinho e lixa de unha" }],
+    },
+    {
+      name: "Cartão + Escovinha de Sobrancelha",
+      category: "Cartões",
+      description: "Cartão \"Gratidão pela confiança! Boas Festas!\" com escovinha de sobrancelha e laço. 10 un. R$ 7,00 · 20 un. R$ 12,00 · 40 un. R$ 24,00.",
+      price: "A partir de R$ 7,00 (10 un.)",
+      media: [{ type: "image", src: "assets/catalogo/cartao-escovinha-sobrancelha.jpg", alt: "Cartões de Natal com ursinha e escovinha de sobrancelha" }],
+    },
+    {
+      name: "Calendário + Bala personalizada",
+      category: "Calendários",
+      description: "Mini calendário com bala personalizada \"Um mimo de Natal para você!\". Inclui lapela e saquinho transparente. A partir de 25 un.: R$ 3,00 cada.",
+      price: "R$ 4,00 cada",
+      media: [{ type: "image", src: "assets/catalogo/calendarios.jpg", alt: "Calendário com bala personalizada e Calendário 2027" }],
+    },
+    {
+      name: "Calendário 2027",
+      category: "Calendários",
+      description: "Mini calendário 2027 com tema de Natal. A partir de 20 un.: R$ 2,00 cada.",
+      price: "R$ 3,50 cada",
+      media: [{ type: "image", src: "assets/catalogo/calendarios.jpg", alt: "Calendário com bala personalizada e Calendário 2027" }],
+    },
   ],
 
   // Trabalhos realizados: vitrine do que o ateliê já fez (botão "Quero um assim").

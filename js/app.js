@@ -204,6 +204,9 @@
     touchX = null;
   });
 
+  if (S.catalogTitle) $("catalog-title").textContent = S.catalogTitle;
+  $("catalog-sub").textContent = S.catalogSubtitle || "";
+  $("catalog-sub").hidden = !S.catalogSubtitle;
   $("catalogo").hidden = products.length === 0;
   $("trabalhos").hidden = portfolio.length === 0;
   renderFilters();
