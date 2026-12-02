@@ -7,6 +7,21 @@ WhatsApp com o nome do produto já na mensagem.
 
 Site: https://leoalmeidasa.github.io/cally-atelier/
 
+## Identidade visual
+
+Tirada do logo do perfil (`assets/logo.png`).
+
+| Uso | Cor |
+|---|---|
+| Fundo (creme do logo) | `#FCE7D1` |
+| Texto e botões (marrom do "Cally") | `#5B2D10` |
+| Detalhes (dourado) | `#E4AC53` |
+| Preços (dourado escuro, legível) | `#B9822F` |
+
+Fontes: Playfair Display (títulos), Great Vibes (frases cursivas), Montserrat (texto).
+Elementos: moldura dourada fina e linha com coração, como nas artes do ateliê.
+As cores ficam em variáveis no topo de `css/style.css`.
+
 ## Estrutura
 
 ```
@@ -14,7 +29,8 @@ index.html            página
 css/style.css         estilos
 js/config.js          número, textos e lista de produtos  ← edite aqui
 js/app.js             lógica (não precisa mexer)
-assets/produtos/      fotos e vídeos dos produtos
+assets/catalogo/      artes dos produtos à venda
+assets/trabalhos/     fotos e vídeos de trabalhos já feitos
 ```
 
 ## Adicionar produtos

@@ -16,11 +16,12 @@
 
 window.SITE = {
   name: "Cally Atelier",
-  tagline: "Papelaria & Personalizados. Criamos lembranças que contam histórias.",
+  // Frase em letra cursiva abaixo do logo
+  tagline: "Criamos lembranças que contam histórias",
   instagram: "cally.atelier",
 
-  // Caminho da foto do logo (ex.: "assets/logo.jpg"). Vazio mostra a inicial.
-  logo: "assets/logo.jpg",
+  // Logo redondo (PNG com fundo transparente)
+  logo: "assets/logo.png",
 
   // DDI + DDD + número, só dígitos. Ex.: 5511999998888
   phone: "5500000000000",
@@ -35,8 +36,9 @@ window.SITE = {
   portfolioMessage: "Olá! Vi o trabalho \"{produto}\" no site da Cally Atelier e gostaria de um parecido 😊",
 
   // Catálogo: produtos à venda (botão "Quero este"). Vazio esconde a seção.
+  catalogEyebrow: "Encomendas abertas",
   catalogTitle: "Catálogo de Natal",
-  catalogSubtitle: "Encomendas abertas! Garanta os mimos de fim de ano para clientes, amigos e família.",
+  catalogSubtitle: "Garanta os mimos de fim de ano para clientes, amigos e família.",
   products: [
     {
       name: "Caixinha Natalina com Sabonete Natura",

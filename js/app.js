@@ -27,12 +27,14 @@
   const waIcon = () => el("span", { html: '<svg class="icon"><use href="#i-wa"/></svg>' }).firstChild;
 
   // ---------- Cabeçalho ----------
-  document.title = S.name;
   $("site-name").textContent = S.name;
   $("footer-name").textContent = S.name;
   $("tagline").textContent = S.tagline;
-  $("logo").textContent = initial(S.name);
-  if (S.logo) $("logo").replaceChildren(el("img", { src: S.logo, alt: S.name }));
+  if (S.logo) $("logo").src = S.logo;
+  $("footer-tagline").textContent = S.tagline;
+  $("footer-ig").href = `https://www.instagram.com/${S.instagram}/`;
+  $("footer-ig").textContent = `@${S.instagram}`;
+  $("footer-wa").href = waUrl(S.defaultMessage);
   $("year").textContent = new Date().getFullYear();
   $("ig-link").href = `https://www.instagram.com/${S.instagram}/`;
   $("ig-handle").textContent = `@${S.instagram}`;
@@ -120,7 +122,7 @@
         p.description ? el("p", { text: p.description }) : null,
         p.price ? el("span", { class: "price", text: p.price }) : null,
         el("a", {
-          class: "btn btn-wa btn-sm",
+          class: "btn btn-primary btn-sm",
           href: itemUrl(p, kind),
           target: "_blank",
           rel: "noopener",
@@ -205,6 +207,7 @@
   });
 
   if (S.catalogTitle) $("catalog-title").textContent = S.catalogTitle;
+  if (S.catalogEyebrow) $("catalog-eyebrow").textContent = S.catalogEyebrow;
   $("catalog-sub").textContent = S.catalogSubtitle || "";
   $("catalog-sub").hidden = !S.catalogSubtitle;
   $("catalogo").hidden = products.length === 0;
