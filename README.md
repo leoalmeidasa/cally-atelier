@@ -35,7 +35,7 @@ assets/trabalhos/     fotos e vídeos de trabalhos já feitos
 
 ## Adicionar produtos
 
-1. Coloque as fotos e vídeos em `assets/produtos/`.
+1. Coloque as fotos e vídeos em `assets/catalogo/` (produtos à venda) ou `assets/trabalhos/` (trabalhos já feitos, lista `portfolio`).
 2. Em `js/config.js`, adicione um item em `products`:
 
 ```js
@@ -45,9 +45,9 @@ assets/trabalhos/     fotos e vídeos de trabalhos já feitos
   description: "Feita à mão em fio de algodão.",
   price: "R$ 120,00",
   media: [
-    { type: "image", src: "assets/produtos/bolsa-1.jpg" },
-    { type: "image", src: "assets/produtos/bolsa-2.jpg" },
-    { type: "video", src: "assets/produtos/bolsa.mp4", poster: "assets/produtos/bolsa-1.jpg" },
+    { type: "image", src: "assets/catalogo/bolsa-1.jpg" },
+    { type: "image", src: "assets/catalogo/bolsa-2.jpg" },
+    { type: "video", src: "assets/catalogo/bolsa.mp4", poster: "assets/catalogo/bolsa-1.jpg" },
   ],
 },
 ```
@@ -63,7 +63,7 @@ A primeira mídia aparece no card. Todas aparecem ao tocar no produto.
 Para comprimir um vídeo com `ffmpeg`:
 
 ```bash
-ffmpeg -i original.mp4 -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/produtos/produto.mp4
+ffmpeg -i original.mp4 -vf "scale=720:-2" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/catalogo/produto.mp4
 ```
 
 ## Outras opções em `js/config.js`
