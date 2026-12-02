@@ -3,7 +3,11 @@
   const $ = (id) => document.getElementById(id);
 
   const waUrl = (msg) => `https://wa.me/${S.phone}?text=${encodeURIComponent(msg)}`;
-  const productUrl = (p) => waUrl(S.productMessage.replace("{produto}", p.name));
+  const KINDS = {
+    product: { label: "Quero este", message: () => S.productMessage },
+    portfolio: { label: "Quero um assim", message: () => S.portfolioMessage },
+  };
+  const itemUrl = (p, kind) => waUrl(KINDS[kind].message().replace("{produto}", p.name));
   const initial = (s) => (s.trim()[0] || "?").toUpperCase();
 
   function el(tag, attrs = {}, children = []) {
@@ -69,7 +73,9 @@
   }, { threshold: 0.5 });
 
   // ---------- Catálogo ----------
-  const categories = [...new Set(S.products.map((p) => p.category).filter(Boolean))];
+  const products = S.products || [];
+  const portfolio = S.portfolio || [];
+  const categories = [...new Set(products.map((p) => p.category).filter(Boolean))];
   let activeCategory = null;
 
   function renderFilters() {
@@ -87,7 +93,7 @@
     nav.replaceChildren(...chips);
   }
 
-  function card(p, index) {
+  function card(p, kind) {
     const media = p.media || [];
     const first = media[0];
     const visual = first ? mediaNode(first, { inCard: true }) : el("div", { class: "placeholder", text: initial(p.name) });
@@ -107,7 +113,7 @@
         class: "card-media",
         type: "button",
         "aria-label": `Ver ${p.name}`,
-        onclick: () => openLightbox(index),
+        onclick: () => openLightbox(p, kind),
       }, [visual, badge]),
       el("div", { class: "card-body" }, [
         el("h3", { text: p.name }),
@@ -115,21 +121,23 @@
         p.price ? el("span", { class: "price", text: p.price }) : null,
         el("a", {
           class: "btn btn-wa btn-sm",
-          href: productUrl(p),
+          href: itemUrl(p, kind),
           target: "_blank",
           rel: "noopener",
-        }, [waIcon(), "Quero este"]),
+        }, [waIcon(), KINDS[kind].label]),
       ]),
     ]);
   }
 
   function renderGrid() {
-    const grid = $("grid");
-    const items = S.products
-      .map((p, i) => [p, i])
-      .filter(([p]) => !activeCategory || p.category === activeCategory)
-      .map(([p, i]) => card(p, i));
-    grid.replaceChildren(...(items.length ? items : [el("p", { class: "empty", text: "Nenhum produto por aqui ainda." })]));
+    const items = products
+      .filter((p) => !activeCategory || p.category === activeCategory)
+      .map((p) => card(p, "product"));
+    $("grid").replaceChildren(...items);
+  }
+
+  function renderPortfolio() {
+    $("portfolio-grid").replaceChildren(...portfolio.map((p) => card(p, "portfolio")));
   }
 
   // ---------- Lightbox ----------
@@ -161,13 +169,13 @@
     showMedia();
   }
 
-  function openLightbox(productIndex) {
-    const p = S.products[productIndex];
+  function openLightbox(p, kind) {
     current = { product: p, index: 0 };
     $("lb-title").textContent = p.name;
     $("lb-desc").textContent = p.description || "";
     $("lb-price").textContent = p.price || "";
-    $("lb-wa").href = productUrl(p);
+    $("lb-wa").href = itemUrl(p, kind);
+    $("lb-wa-label").textContent = KINDS[kind].label;
     showMedia();
     lb.showModal();
   }
@@ -196,6 +204,9 @@
     touchX = null;
   });
 
+  $("catalogo").hidden = products.length === 0;
+  $("trabalhos").hidden = portfolio.length === 0;
   renderFilters();
   renderGrid();
+  renderPortfolio();
 })();

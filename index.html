@@ -33,12 +33,22 @@
     </div>
   </header>
 
-  <main class="catalog" id="catalogo">
-    <div class="catalog-head">
-      <h2>Nossos produtos</h2>
-      <nav class="filters" id="filters" aria-label="Filtrar por categoria"></nav>
-    </div>
-    <div class="grid" id="grid"></div>
+  <main>
+    <section class="catalog" id="catalogo">
+      <div class="catalog-head">
+        <h2>Catálogo</h2>
+        <nav class="filters" id="filters" aria-label="Filtrar por categoria"></nav>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="catalog" id="trabalhos">
+      <div class="catalog-head">
+        <h2>Trabalhos realizados</h2>
+        <p class="section-sub">Algumas peças que já criamos com carinho para nossos clientes.</p>
+      </div>
+      <div class="grid" id="portfolio-grid"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -63,7 +73,7 @@
       <p class="price" id="lb-price"></p>
       <a id="lb-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">
         <svg class="icon"><use href="#i-wa"/></svg>
-        Quero este
+        <span id="lb-wa-label">Quero este</span>
       </a>
     </div>
   </dialog>
