@@ -16,52 +16,60 @@
 
 window.SITE = {
   name: "Cally Atelier",
-  tagline: "Peças feitas à mão com carinho.",
+  tagline: "Papelaria & Personalizados. Criamos lembranças que contam histórias.",
   instagram: "cally.atelier",
 
   // Caminho da foto do logo (ex.: "assets/logo.jpg"). Vazio mostra a inicial.
-  logo: "",
+  logo: "assets/logo.jpg",
 
   // DDI + DDD + número, só dígitos. Ex.: 5511999998888
   phone: "5500000000000",
 
   // Mensagem do botão principal
-  defaultMessage: "Olá! Vim pelo Instagram da Cally Atelier e gostaria de mais informações 😊",
+  defaultMessage: "Olá! Vim pelo Instagram da Cally Atelier e gostaria de fazer uma encomenda 😊",
 
   // Mensagem do botão de cada produto. {produto} vira o nome do produto.
-  productMessage: "Olá! Vi o produto \"{produto}\" no site da Cally Atelier e gostaria de saber mais 😊",
+  productMessage: "Olá! Vi \"{produto}\" no catálogo da Cally Atelier e gostaria de encomendar 😊",
 
   products: [
     {
-      name: "Produto exemplo 1",
-      category: "Categoria A",
-      description: "Descrição curta do produto.",
-      price: "R$ 0,00",
+      name: "Kit Noite do Pijama",
+      category: "Kits para festas",
+      description: "Sacolinhas personalizadas, caixinha de lápis de cor e livrinho de atividades no tema da festa.",
+      price: "",
       media: [
-        // { type: "image", src: "assets/produtos/produto-1.jpg" },
-        // { type: "video", src: "assets/produtos/produto-1.mp4", poster: "assets/produtos/produto-1-capa.jpg" },
+        { type: "image", src: "assets/produtos/kit-noite-do-pijama-1.webp", alt: "Sacolinhas, lápis de cor e livrinho do kit Noite do Pijama" },
+        { type: "image", src: "assets/produtos/kit-noite-do-pijama-2.webp", alt: "Detalhe do kit Noite do Pijama" },
+        { type: "video", src: "assets/produtos/kit-noite-do-pijama.mp4", poster: "assets/produtos/kit-noite-do-pijama-video.jpg" },
       ],
     },
     {
-      name: "Produto exemplo 2",
-      category: "Categoria A",
-      description: "Descrição curta do produto.",
+      name: "Caderno personalizado",
+      category: "Cadernos e cadernetas",
+      description: "Caderno espiral com capa exclusiva, acabamento fino e pingente. Feito com o tema e o nome que você escolher.",
       price: "",
-      media: [],
+      media: [
+        { type: "video", src: "assets/produtos/caderno-personalizado.mp4", poster: "assets/produtos/caderno-personalizado.jpg" },
+      ],
     },
     {
-      name: "Produto exemplo 3",
-      category: "Categoria B",
-      description: "Descrição curta do produto.",
+      name: "Caderneta de Saúde personalizada",
+      category: "Cadernos e cadernetas",
+      description: "Capa para a caderneta de saúde do bebê, com nome, ilustração e pingente.",
       price: "",
-      media: [],
+      media: [
+        { type: "image", src: "assets/produtos/caderneta-de-saude-1.jpg", alt: "Caderneta de Saúde personalizada com capa rosa" },
+        { type: "image", src: "assets/produtos/caderneta-de-saude-2.jpg", alt: "Outra foto da Caderneta de Saúde personalizada" },
+      ],
     },
     {
-      name: "Produto exemplo 4",
-      category: "Categoria B",
-      description: "Descrição curta do produto.",
+      name: "Cesta personalizada",
+      category: "Cestas e presentes",
+      description: "Cesta única, montada de acordo com o gosto de quem vai receber. Para aniversário, café da manhã ou surpresa.",
       price: "",
-      media: [],
+      media: [
+        { type: "video", src: "assets/produtos/cesta-personalizada.mp4", poster: "assets/produtos/cesta-personalizada.jpg" },
+      ],
     },
   ],
 };
