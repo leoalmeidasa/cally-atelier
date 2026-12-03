@@ -54,6 +54,25 @@ assets/trabalhos/     fotos e vídeos de trabalhos já feitos
 
 A primeira mídia aparece no card. Todas aparecem ao tocar no produto.
 
+### Preço e formulário de pedido
+
+"Quero este" abre um formulário: quantidade, personalização, nome, entrega ou
+retirada, endereço, data e observações. O site calcula o total e monta a mensagem
+para o WhatsApp com um código de pedido (ex.: `#CA261203-K7P`), útil para controlar
+as vendas.
+
+O cálculo usa o campo `pricing` de cada produto:
+
+```js
+pricing: { unit: 15 }                                  // R$ 15,00 cada
+pricing: { unit: 7, min: 5 }                           // mínimo de 5 unidades
+pricing: { unit: 4, tiers: [{ from: 25, unit: 3 }] }   // R$ 3,00 cada a partir de 25
+pricing: { packs: [{ qty: 10, price: 7 }, { qty: 20, price: 12 }] }  // pacotes
+```
+
+Sem `pricing`, o formulário vira pedido de orçamento (sem total). É o caso dos
+trabalhos realizados ("Quero um assim").
+
 ### Tamanho dos arquivos
 
 - Imagem: `.jpg` ou `.webp`, ~1200 px no lado maior, até ~300 KB.

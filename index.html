@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261203">
+  <link rel="stylesheet" href="css/style.css?v=20261203b">
 </head>
 <body>
   <header class="hero">
@@ -87,11 +87,87 @@
       <h3 id="lb-title"></h3>
       <p id="lb-desc"></p>
       <p class="price" id="lb-price"></p>
-      <a id="lb-wa" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+      <button id="lb-wa" class="btn btn-primary" type="button">
         <svg class="icon"><use href="#i-wa"/></svg>
         <span id="lb-wa-label">Quero este</span>
-      </a>
+      </button>
     </div>
+  </dialog>
+
+  <dialog id="order" class="sheet" aria-labelledby="order-title">
+    <form id="order-form" class="order" novalidate>
+      <button class="lb-close" type="button" id="order-close" aria-label="Fechar">&times;</button>
+
+      <header class="order-head">
+        <img id="order-thumb" alt="" width="64" height="64">
+        <div>
+          <p class="eyebrow" id="order-kind">Seu pedido</p>
+          <h3 id="order-title"></h3>
+        </div>
+      </header>
+
+      <div class="field" id="f-pack">
+        <label for="o-pack">Pacote</label>
+        <select id="o-pack"></select>
+      </div>
+
+      <div class="field">
+        <label for="o-qty" id="o-qty-label">Quantidade</label>
+        <div class="qty">
+          <button type="button" id="o-minus" aria-label="Diminuir">−</button>
+          <input id="o-qty" type="number" inputmode="numeric" min="1" step="1" value="1" required>
+          <button type="button" id="o-plus" aria-label="Aumentar">+</button>
+        </div>
+        <p class="hint" id="o-qty-hint"></p>
+      </div>
+
+      <div class="summary" id="o-summary" aria-live="polite">
+        <div><span id="o-unit-label">Valor unitário</span><strong id="o-unit"></strong></div>
+        <div class="total"><span>Total</span><strong id="o-total"></strong></div>
+        <p class="hint" id="o-freight">Frete combinado pelo WhatsApp.</p>
+      </div>
+
+      <div class="field">
+        <label for="o-custom">Personalização <span class="opt">(opcional)</span></label>
+        <textarea id="o-custom" rows="2" placeholder="Nome, tema, cores ou frase para a arte"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="o-name">Seu nome</label>
+        <input id="o-name" type="text" autocomplete="name" required>
+      </div>
+
+      <fieldset class="field">
+        <legend>Recebimento</legend>
+        <div class="segmented">
+          <label><input type="radio" name="o-delivery" value="Entrega" checked> Entrega</label>
+          <label><input type="radio" name="o-delivery" value="Retirada"> Retirada</label>
+        </div>
+      </fieldset>
+
+      <div class="field" id="f-address">
+        <label for="o-address">Endereço de entrega</label>
+        <textarea id="o-address" rows="2" autocomplete="street-address" placeholder="Rua, número, bairro, cidade e ponto de referência" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="o-date">Para quando precisa? <span class="opt">(opcional)</span></label>
+        <input id="o-date" type="date">
+      </div>
+
+      <div class="field">
+        <label for="o-notes">Observações <span class="opt">(opcional)</span></label>
+        <textarea id="o-notes" rows="2"></textarea>
+      </div>
+
+      <p class="form-error" id="o-error" role="alert"></p>
+
+      <button class="btn btn-primary" type="submit">
+        <svg class="icon"><use href="#i-wa"/></svg>
+        Enviar pedido pelo WhatsApp
+      </button>
+      <p class="hint center">Você confere a mensagem no WhatsApp antes de enviar.</p>
+    </form>
   </dialog>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">

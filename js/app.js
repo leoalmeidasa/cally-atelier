@@ -4,10 +4,10 @@
 
   const waUrl = (msg) => `https://wa.me/${S.phone}?text=${encodeURIComponent(msg)}`;
   const KINDS = {
-    product: { label: "Quero este", message: () => S.productMessage },
-    portfolio: { label: "Quero um assim", message: () => S.portfolioMessage },
+    product: { label: "Quero este" },
+    portfolio: { label: "Quero um assim" },
   };
-  const itemUrl = (p, kind) => waUrl(KINDS[kind].message().replace("{produto}", p.name));
+  const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const initial = (s) => (s.trim()[0] || "?").toUpperCase();
 
   function el(tag, attrs = {}, children = []) {
@@ -121,11 +121,10 @@
         el("h3", { text: p.name }),
         p.description ? el("p", { text: p.description }) : null,
         p.price ? el("span", { class: "price", text: p.price }) : null,
-        el("a", {
+        el("button", {
           class: "btn btn-primary btn-sm",
-          href: itemUrl(p, kind),
-          target: "_blank",
-          rel: "noopener",
+          type: "button",
+          onclick: () => openOrder(p, kind),
         }, [waIcon(), KINDS[kind].label]),
       ]),
     ]);
@@ -144,7 +143,7 @@
 
   // ---------- Lightbox ----------
   const lb = $("lightbox");
-  let current = { product: null, index: 0 };
+  let current = { product: null, kind: "product", index: 0 };
 
   function showMedia() {
     const media = current.product.media || [];
@@ -172,11 +171,10 @@
   }
 
   function openLightbox(p, kind) {
-    current = { product: p, index: 0 };
+    current = { product: p, kind, index: 0 };
     $("lb-title").textContent = p.name;
     $("lb-desc").textContent = p.description || "";
     $("lb-price").textContent = p.price || "";
-    $("lb-wa").href = itemUrl(p, kind);
     $("lb-wa-label").textContent = KINDS[kind].label;
     showMedia();
     lb.showModal();
@@ -188,6 +186,10 @@
 
   lb.addEventListener("close", () => $("lb-media").replaceChildren());
   $("lb-close").addEventListener("click", closeLightbox);
+  $("lb-wa").addEventListener("click", () => {
+    closeLightbox();
+    openOrder(current.product, current.kind);
+  });
   $("lb-prev").addEventListener("click", () => step(-1));
   $("lb-next").addEventListener("click", () => step(1));
   lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
@@ -204,6 +206,182 @@
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
     touchX = null;
+  });
+
+  // ---------- Formulário de pedido ----------
+  const od = $("order");
+  const form = $("order-form");
+  let order = { product: null, kind: "product" };
+
+  // Preço: unidade (com faixas por quantidade) ou pacotes fechados
+  function quote(p, qty, packIndex) {
+    const pr = p.pricing;
+    if (!pr) return null;
+    if (pr.packs) {
+      const pack = pr.packs[packIndex] || pr.packs[0];
+      return {
+        unit: pack.price,
+        unitLabel: `Pacote ${pack.qty} un.`,
+        qtyText: `${qty} pacote${qty > 1 ? "s" : ""} de ${pack.qty} un. (${qty * pack.qty} un.)`,
+        total: pack.price * qty,
+      };
+    }
+    const tier = (pr.tiers || [])
+      .filter((t) => qty >= t.from)
+      .sort((a, b) => b.from - a.from)[0];
+    const unit = tier ? tier.unit : pr.unit;
+    return {
+      unit,
+      unitLabel: tier ? `Valor unitário (a partir de ${tier.from} un.)` : "Valor unitário",
+      qtyText: `${qty} un.`,
+      total: unit * qty,
+    };
+  }
+
+  const minQty = (p) => (p.pricing && !p.pricing.packs && p.pricing.min) || 1;
+  const qtyValue = () => Math.max(0, parseInt($("o-qty").value, 10) || 0);
+  const delivery = () => form.querySelector('input[name="o-delivery"]:checked').value;
+
+  function updateSummary() {
+    const p = order.product;
+    const q = quote(p, qtyValue(), $("o-pack").selectedIndex);
+    $("o-summary").hidden = !q;
+    if (q) {
+      $("o-unit-label").textContent = q.unitLabel;
+      $("o-unit").textContent = brl(q.unit);
+      $("o-total").textContent = brl(q.total);
+    }
+    const isDelivery = delivery() === "Entrega";
+    $("f-address").hidden = !isDelivery;
+    $("o-address").required = isDelivery;
+    $("o-freight").hidden = !isDelivery;
+  }
+
+  function openOrder(p, kind) {
+    order = { product: p, kind };
+    const pr = p.pricing;
+    const isQuote = !pr;
+    const thumb = (p.media || []).find((m) => m.type === "image" || m.poster);
+
+    form.reset();
+    $("o-error").textContent = "";
+    $("order-title").textContent = p.name;
+    $("order-kind").textContent = isQuote ? "Pedido de orçamento" : "Seu pedido";
+    $("order-thumb").hidden = !thumb;
+    if (thumb) $("order-thumb").src = thumb.type === "image" ? thumb.src : thumb.poster;
+
+    // Pacotes
+    $("f-pack").hidden = !(pr && pr.packs);
+    $("o-pack").replaceChildren(...((pr && pr.packs) || []).map((k) =>
+      el("option", { text: `${k.qty} unidades · ${brl(k.price)}` })));
+
+    // Quantidade
+    const min = minQty(p);
+    $("o-qty").min = min;
+    $("o-qty").value = min;
+    $("o-qty-label").textContent = pr && pr.packs ? "Quantos pacotes?" : "Quantidade (unidades)";
+    const hints = [];
+    if (min > 1) hints.push(`Pedido mínimo: ${min} unidades.`);
+    for (const t of (pr && pr.tiers) || []) hints.push(`A partir de ${t.from} un.: ${brl(t.unit)} cada.`);
+    $("o-qty-hint").textContent = hints.join(" ");
+    $("o-qty-hint").hidden = hints.length === 0;
+
+    // Dados salvos do último pedido neste aparelho
+    try {
+      const saved = JSON.parse(localStorage.getItem("cally-cliente") || "{}");
+      if (saved.name) $("o-name").value = saved.name;
+      if (saved.address) $("o-address").value = saved.address;
+    } catch (_) {}
+
+    const today = new Date();
+    $("o-date").min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    updateSummary();
+    od.showModal();
+  }
+
+  function orderCode() {
+    const d = new Date();
+    const ymd = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+    const rnd = Math.random().toString(36).slice(2, 5).toUpperCase();
+    return `CA${ymd}-${rnd}`;
+  }
+
+  function buildMessage() {
+    const p = order.product;
+    const qty = qtyValue();
+    const q = quote(p, qty, $("o-pack").selectedIndex);
+    const date = $("o-date").value ? $("o-date").value.split("-").reverse().join("/") : "";
+    const lines = [
+      q ? "*Novo pedido · Cally Atelier*" : "*Pedido de orçamento · Cally Atelier*",
+      `Pedido: #${orderCode()}`,
+      "",
+      `*Produto:* ${p.name}`,
+      `*Quantidade:* ${q ? q.qtyText : `${qty} un.`}`,
+    ];
+    if (q) {
+      lines.push(`*${q.unitLabel}:* ${brl(q.unit)}`);
+      lines.push(`*Total:* ${brl(q.total)}`);
+    }
+    lines.push("");
+    const custom = $("o-custom").value.trim();
+    if (custom) lines.push(`*Personalização:* ${custom}`);
+    lines.push(`*Cliente:* ${$("o-name").value.trim()}`);
+    lines.push(`*Recebimento:* ${delivery()}`);
+    if (delivery() === "Entrega") lines.push(`*Endereço:* ${$("o-address").value.trim()}`);
+    if (date) lines.push(`*Para quando:* ${date}`);
+    const notes = $("o-notes").value.trim();
+    if (notes) lines.push(`*Observações:* ${notes}`);
+    lines.push("");
+    if (q && delivery() === "Entrega") lines.push("_Valor sem frete._");
+    lines.push("Aguardo a confirmação 😊");
+    return lines.join("\n");
+  }
+
+  function validate() {
+    const qty = qtyValue();
+    const min = minQty(order.product);
+    if (qty < min) return { field: "o-qty", msg: `A quantidade mínima é ${min}.` };
+    if (!$("o-name").value.trim()) return { field: "o-name", msg: "Informe seu nome." };
+    if (delivery() === "Entrega" && !$("o-address").value.trim())
+      return { field: "o-address", msg: "Informe o endereço de entrega, ou escolha Retirada." };
+    return null;
+  }
+
+  form.addEventListener("input", updateSummary);
+  form.addEventListener("change", updateSummary);
+  $("o-minus").addEventListener("click", () => {
+    $("o-qty").value = Math.max(minQty(order.product), qtyValue() - 1);
+    updateSummary();
+  });
+  $("o-plus").addEventListener("click", () => {
+    $("o-qty").value = qtyValue() + 1;
+    updateSummary();
+  });
+  $("order-close").addEventListener("click", () => od.close());
+  od.addEventListener("click", (e) => { if (e.target === od) od.close(); });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const err = validate();
+    if (err) {
+      $("o-error").textContent = err.msg;
+      $(err.field).focus();
+      return;
+    }
+    $("o-error").textContent = "";
+    try {
+      localStorage.setItem("cally-cliente", JSON.stringify({
+        name: $("o-name").value.trim(),
+        address: $("o-address").value.trim(),
+      }));
+    } catch (_) {}
+    const url = waUrl(buildMessage());
+    // "noopener" faz window.open devolver null; por isso o opener é limpo depois
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+    else window.location.href = url;
+    od.close();
   });
 
   if (S.catalogTitle) $("catalog-title").textContent = S.catalogTitle;
