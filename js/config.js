@@ -24,7 +24,7 @@ window.SITE = {
   logo: "assets/logo.png",
 
   // DDI + DDD + número, só dígitos. Ex.: 5511999998888
-  phone: "5500000000000",
+  phone: "5598988363174",
 
   // Mensagem do botão principal
   defaultMessage: "Olá! Vim pelo Instagram da Cally Atelier e gostaria de fazer uma encomenda 😊",
