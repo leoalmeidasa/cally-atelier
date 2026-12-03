@@ -56,8 +56,8 @@ A primeira mídia aparece no card. Todas aparecem ao tocar no produto.
 
 ### Preço e formulário de pedido
 
-"Quero este" abre um formulário: quantidade, personalização, nome, entrega ou
-retirada, endereço, data e observações. O site calcula o total e monta a mensagem
+"Quero este" abre um formulário: quantidade, personalização, nome, data de
+retirada e observações. O ateliê trabalha só com retirada. O site calcula o total e monta a mensagem
 para o WhatsApp com um código de pedido (ex.: `#CA261203-K7P`), útil para controlar
 as vendas.
 

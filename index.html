@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261203b">
+  <link rel="stylesheet" href="css/style.css?v=20261203c">
 </head>
 <body>
   <header class="hero">
@@ -124,7 +124,6 @@
       <div class="summary" id="o-summary" aria-live="polite">
         <div><span id="o-unit-label">Valor unitário</span><strong id="o-unit"></strong></div>
         <div class="total"><span>Total</span><strong id="o-total"></strong></div>
-        <p class="hint" id="o-freight">Frete combinado pelo WhatsApp.</p>
       </div>
 
       <div class="field">
@@ -137,21 +136,12 @@
         <input id="o-name" type="text" autocomplete="name" required>
       </div>
 
-      <fieldset class="field">
-        <legend>Recebimento</legend>
-        <div class="segmented">
-          <label><input type="radio" name="o-delivery" value="Entrega" checked> Entrega</label>
-          <label><input type="radio" name="o-delivery" value="Retirada"> Retirada</label>
-        </div>
-      </fieldset>
-
-      <div class="field" id="f-address">
-        <label for="o-address">Endereço de entrega</label>
-        <textarea id="o-address" rows="2" autocomplete="street-address" placeholder="Rua, número, bairro, cidade e ponto de referência" required></textarea>
-      </div>
+      <p class="notice">
+        <strong>Somente retirada.</strong> O local e o horário são combinados pelo WhatsApp.
+      </p>
 
       <div class="field">
-        <label for="o-date">Para quando precisa? <span class="opt">(opcional)</span></label>
+        <label for="o-date">Data de retirada desejada <span class="opt">(opcional)</span></label>
         <input id="o-date" type="date">
       </div>
 

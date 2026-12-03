@@ -626,6 +626,16 @@ h2 {
   color: var(--cream);
 }
 .segmented input { accent-color: var(--gold); }
+.notice {
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  background: var(--cream);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--brown-soft);
+}
+.notice strong { color: var(--brown); }
 .form-error {
   color: #a3271f;
   font-size: 14px;

@@ -240,7 +240,6 @@
 
   const minQty = (p) => (p.pricing && !p.pricing.packs && p.pricing.min) || 1;
   const qtyValue = () => Math.max(0, parseInt($("o-qty").value, 10) || 0);
-  const delivery = () => form.querySelector('input[name="o-delivery"]:checked').value;
 
   function updateSummary() {
     const p = order.product;
@@ -251,10 +250,6 @@
       $("o-unit").textContent = brl(q.unit);
       $("o-total").textContent = brl(q.total);
     }
-    const isDelivery = delivery() === "Entrega";
-    $("f-address").hidden = !isDelivery;
-    $("o-address").required = isDelivery;
-    $("o-freight").hidden = !isDelivery;
   }
 
   function openOrder(p, kind) {
@@ -290,7 +285,6 @@
     try {
       const saved = JSON.parse(localStorage.getItem("cally-cliente") || "{}");
       if (saved.name) $("o-name").value = saved.name;
-      if (saved.address) $("o-address").value = saved.address;
     } catch (_) {}
 
     const today = new Date();
@@ -327,13 +321,11 @@
     const custom = $("o-custom").value.trim();
     if (custom) lines.push(`*Personalização:* ${custom}`);
     lines.push(`*Cliente:* ${$("o-name").value.trim()}`);
-    lines.push(`*Recebimento:* ${delivery()}`);
-    if (delivery() === "Entrega") lines.push(`*Endereço:* ${$("o-address").value.trim()}`);
-    if (date) lines.push(`*Para quando:* ${date}`);
+    lines.push("*Recebimento:* Retirada");
+    if (date) lines.push(`*Data de retirada:* ${date}`);
     const notes = $("o-notes").value.trim();
     if (notes) lines.push(`*Observações:* ${notes}`);
     lines.push("");
-    if (q && delivery() === "Entrega") lines.push("_Valor sem frete._");
     lines.push("Aguardo a confirmação 😊");
     return lines.join("\n");
   }
@@ -343,12 +335,10 @@
     const min = minQty(order.product);
     if (qty < min) return { field: "o-qty", msg: `A quantidade mínima é ${min}.` };
     if (!$("o-name").value.trim()) return { field: "o-name", msg: "Informe seu nome." };
-    if (delivery() === "Entrega" && !$("o-address").value.trim())
-      return { field: "o-address", msg: "Informe o endereço de entrega, ou escolha Retirada." };
     return null;
   }
 
-  form.addEventListener("input", updateSummary);
+  form.addEventListener("input", () => { $("o-error").textContent = ""; updateSummary(); });
   form.addEventListener("change", updateSummary);
   $("o-minus").addEventListener("click", () => {
     $("o-qty").value = Math.max(minQty(order.product), qtyValue() - 1);
@@ -371,10 +361,7 @@
     }
     $("o-error").textContent = "";
     try {
-      localStorage.setItem("cally-cliente", JSON.stringify({
-        name: $("o-name").value.trim(),
-        address: $("o-address").value.trim(),
-      }));
+      localStorage.setItem("cally-cliente", JSON.stringify({ name: $("o-name").value.trim() }));
     } catch (_) {}
     const url = waUrl(buildMessage());
     // "noopener" faz window.open devolver null; por isso o opener é limpo depois
