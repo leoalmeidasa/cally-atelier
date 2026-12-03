@@ -82,3 +82,7 @@ git push
 ```
 
 O GitHub Pages atualiza o site em 1–2 minutos.
+
+`js/config.js` e `js/app.js` sempre carregam a versão mais nova. Ao mudar
+`css/style.css`, troque o `?v=` no `index.html` para os navegadores baixarem o novo
+estilo (senão podem usar o antigo por até 10 minutos).
